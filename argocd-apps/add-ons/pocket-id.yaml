@@ -8,7 +8,7 @@ metadata:
   namespace: argocd
 spec:
   destination:
-    namespace: pocket-id
+    namespace: auth
     server: https://kubernetes.default.svc
   project: default
   sources:

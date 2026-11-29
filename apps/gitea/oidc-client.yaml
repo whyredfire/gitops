@@ -11,7 +11,7 @@ spec:
     - https://gitea.whyredfire.dev/user/oauth2/pocket-id/callback
   allowedUserGroups:
     - name: admins
-      namespace: pocket-id
+      namespace: auth
   launchUrl: https://gitea.whyredfire.dev
   secret:
     name: gitea-oauth

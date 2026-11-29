@@ -16,7 +16,7 @@ spec:
   rules:
     - backendRefs:
         - name: oauth2-proxy
-          namespace: oauth2-proxy
+          namespace: auth
           port: 4180
       matches:
         - path:

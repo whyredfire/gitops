@@ -8,7 +8,7 @@ metadata:
   namespace: argocd
 spec:
   destination:
-    namespace: oauth2-proxy
+    namespace: auth
     server: https://kubernetes.default.svc
   project: default
   sources:

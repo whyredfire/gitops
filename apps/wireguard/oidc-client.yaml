@@ -12,5 +12,5 @@ spec:
     - https://wg-admin.whyredfire.dev/api/auth/oidc/link
   allowedUserGroups:
     - name: admins
-      namespace: pocket-id
+      namespace: auth
   launchUrl: https://wg-admin.whyredfire.dev

@@ -4,7 +4,7 @@ metadata:
   annotations:
     argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true
   name: oauth2-proxy
-  namespace: oauth2-proxy
+  namespace: auth
 spec:
   clientID: oauth2-proxy
   pkceEnabled: true
@@ -14,4 +14,4 @@ spec:
     - https://qbit.whyredfire.dev/oauth2/callback
   allowedUserGroups:
     - name: admins
-      namespace: pocket-id
+      namespace: auth

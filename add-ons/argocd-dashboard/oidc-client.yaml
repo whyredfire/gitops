@@ -17,7 +17,7 @@ spec:
     - argocd://auth/callback
   allowedUserGroups:
     - name: admins
-      namespace: pocket-id
+      namespace: auth
   launchUrl: https://argocd.whyredfire.dev
   secret:
     enabled: false

@@ -24,7 +24,7 @@ spec:
             # Traefik's pods
             - name: HOLYARRS_TRUSTED_PROXIES
               value: 10.42.0.0/16
-          image: holyarrs/holyarrs:1.3.9@sha256:b59504683a69b6df6a91ec4809faf663d48b1a2702a03f95572714c327ece220
+          image: holyarrs/holyarrs:1.3.17@sha256:a2242edc1be346ea712458419d14c7474f30e31bdf3ff681109d20cc2125f338
           livenessProbe:
             httpGet:
               path: /healthz

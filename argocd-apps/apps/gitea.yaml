@@ -64,6 +64,11 @@ spec:
                 USER: gitea
               server:
                 SSH_PORT: 2222
+              session:
+                PROVIDER: db
+                SESSION_LIFE_TIME: 604800
+              security:
+                LOGIN_REMEMBER_DAYS: 7
               service:
                 DISABLE_REGISTRATION: true
                 ENABLE_PASSWORD_SIGNIN_FORM: false

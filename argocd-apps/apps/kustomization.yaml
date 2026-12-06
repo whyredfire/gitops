@@ -9,6 +9,7 @@ resources:
   - garage.yaml
   - garage-ui.yaml
   - gitea.yaml
+  - headplane.yaml
   - holyarrs.yaml
   - jellyfin.yaml
   - pgweb.yaml

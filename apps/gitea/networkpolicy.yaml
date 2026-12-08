@@ -36,7 +36,7 @@ spec:
               - 172.16.0.0/12
               - 192.168.0.0/16
   ingress:
-    # SSH only from WireGuard clients
+    # SSH only from WireGuard and Tailscale clients
     - from:
         - namespaceSelector:
             matchLabels:
@@ -44,6 +44,8 @@ spec:
           podSelector:
             matchLabels:
               app.kubernetes.io/name: wireguard
+        - ipBlock:
+            cidr: 100.64.0.0/10
       ports:
         - port: 2222
           protocol: TCP

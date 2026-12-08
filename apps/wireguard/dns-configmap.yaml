@@ -10,3 +10,21 @@ data:
         192.168.2.5 gitea.whyredfire.dev
       }
     }
+  jellyfin.server: |
+    jellyfin.whyredfire.dev:53 {
+      hosts {
+        192.168.2.5 jellyfin.whyredfire.dev
+      }
+    }
+  garage.server: |
+    garage.whyredfire.dev:53 {
+      hosts {
+        192.168.2.5 garage.whyredfire.dev
+      }
+    }
+  s3.server: |
+    s3.whyredfire.dev:53 {
+      hosts {
+        192.168.2.5 s3.whyredfire.dev
+      }
+    }

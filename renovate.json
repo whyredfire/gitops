@@ -45,10 +45,6 @@
       "versioning": "regex:^(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)_v[\\d.]+-ls(?<build>\\d+)$"
     },
     {
-      "matchPackageNames": ["lscr.io/linuxserver/jackett"],
-      "versioning": "regex:^v(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)-ls(?<build>\\d+)$"
-    },
-    {
       "description": "The operator and Pocket ID move to v3 together, so review them by hand",
       "matchPackageNames": ["ghcr.io/aclerici38/charts/pocket-id-operator", "ghcr.io/pocket-id/pocket-id"],
       "groupName": "pocket-id",

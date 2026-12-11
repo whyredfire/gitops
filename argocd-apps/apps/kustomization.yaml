@@ -9,7 +9,6 @@ resources:
   - garage.yaml
   - garage-ui.yaml
   - gitea.yaml
-  - holyarrs.yaml
   - jellyfin.yaml
   - pgweb.yaml
   - pixelos-applications.yaml

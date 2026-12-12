@@ -28,7 +28,7 @@ spec:
               value: /etc/anubis/botPolicy.yaml
             - name: TARGET
               value: http://gitea-http:3000
-          image: ghcr.io/techarohq/anubis:v1.28.2
+          image: ghcr.io/techarohq/anubis:v1.29.0
           livenessProbe:
             httpGet:
               path: /healthz

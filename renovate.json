@@ -50,11 +50,6 @@
       "groupName": "pocket-id",
       "groupSlug": "pocket-id",
       "automerge": false
-    },
-    {
-      "description": "The operator crash-loops on Pocket ID v3 until it supports it",
-      "matchPackageNames": ["ghcr.io/pocket-id/pocket-id"],
-      "allowedVersions": "<3.0.0"
     }
   ]
 }

@@ -14,7 +14,7 @@ spec:
   sources:
     - chart: pocket-id-operator
       repoURL: ghcr.io/aclerici38/charts
-      targetRevision: 1.0.1
+      targetRevision: 1.1.0
     - path: add-ons/pocket-id
       repoURL: https://github.com/whyredfire/gitops.git
       targetRevision: main

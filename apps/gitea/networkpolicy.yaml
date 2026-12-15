@@ -28,6 +28,12 @@ spec:
           podSelector:
             matchLabels:
               cnpg.io/cluster: postgres
+    - ports:
+        - port: 443
+          protocol: TCP
+      to:
+        - ipBlock:
+            cidr: 192.168.2.5/32
     - to:
         - ipBlock:
             cidr: 0.0.0.0/0

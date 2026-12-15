@@ -28,3 +28,9 @@ data:
         192.168.2.5 s3.whyredfire.dev
       }
     }
+  auth.server: |
+    auth.whyredfire.dev:53 {
+      hosts {
+        192.168.2.5 auth.whyredfire.dev
+      }
+    }

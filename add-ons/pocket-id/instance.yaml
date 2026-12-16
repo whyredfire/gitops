@@ -36,6 +36,8 @@ spec:
   userManagement:
     allowUserSignups: disabled
     emailsVerified: true
+  ui:
+    sessionDuration: 10080
   uiConfigDisabled: false
   analyticsDisabled: true
   versionCheckDisabled: true

@@ -19,7 +19,7 @@ spec:
         - env:
             - name: DATABASE_URL
               value: sqlite:///data/rustbin.db?mode=rwc
-          image: ghcr.io/whyredfire/rustbin:sha-75418bf
+          image: ghcr.io/whyredfire/rustbin:sha-4702af1
           livenessProbe:
             httpGet:
               path: /

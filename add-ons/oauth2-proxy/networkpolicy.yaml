@@ -17,7 +17,17 @@ spec:
           podSelector:
             matchLabels:
               k8s-app: kube-dns
-    # auth.whyredfire.dev resolves to Cloudflare
+    # auth.whyredfire.dev resolves to the Traefik LB
+    - ports:
+        - port: 8443
+          protocol: TCP
+      to:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: traefik
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/name: traefik
     - ports:
         - port: 443
           protocol: TCP

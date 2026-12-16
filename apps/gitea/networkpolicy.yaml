@@ -28,12 +28,17 @@ spec:
           podSelector:
             matchLabels:
               cnpg.io/cluster: postgres
+    # auth.whyredfire.dev resolves to the Traefik LB
     - ports:
-        - port: 443
+        - port: 8443
           protocol: TCP
       to:
-        - ipBlock:
-            cidr: 192.168.2.5/32
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: traefik
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/name: traefik
     - to:
         - ipBlock:
             cidr: 0.0.0.0/0

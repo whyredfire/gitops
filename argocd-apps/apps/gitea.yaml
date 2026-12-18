@@ -42,8 +42,8 @@ spec:
                     sectionName: websecure
                 rules:
                   - backendRefs:
-                      - name: anubis
-                        port: 8080
+                      - name: gitea-http
+                        port: 3000
           gitea:
             admin:
               username: ""

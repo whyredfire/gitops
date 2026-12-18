@@ -54,11 +54,10 @@ spec:
       ports:
         - port: 2222
           protocol: TCP
-    # Web traffic only through Anubis
     - from:
-        - podSelector:
+        - namespaceSelector:
             matchLabels:
-              app.kubernetes.io/name: anubis
+              kubernetes.io/metadata.name: traefik
       ports:
         - port: 3000
           protocol: TCP

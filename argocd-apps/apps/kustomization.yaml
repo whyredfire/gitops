@@ -19,4 +19,3 @@ resources:
   - redoost-project.yaml
   - redoost.yaml
   - rustbin.yaml
-  - wireguard.yaml

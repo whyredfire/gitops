@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: cloudflared
+  namespace: cloudflared
+data:
+  config.yaml: |
+    tunnel: 465f7b0e-bb16-4d91-94c8-ef153b6a9f72
+    credentials-file: /etc/cloudflared/creds/credentials.json
+    metrics: 0.0.0.0:2000
+    no-autoupdate: true
+    ingress:
+      - hostname: "*.whyredfire.dev"
+        service: https://traefik.traefik.svc.cluster.local:443
+        originRequest:
+          matchSNItoHost: true
+      - hostname: "*.whyredfire.dpdns.org"
+        service: https://traefik.traefik.svc.cluster.local:443
+        originRequest:
+          matchSNItoHost: true
+      - hostname: "*.pixelos.net"
+        service: https://traefik.traefik.svc.cluster.local:443
+        originRequest:
+          matchSNItoHost: true
+      - service: http_status:404

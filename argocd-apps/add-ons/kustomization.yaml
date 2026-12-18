@@ -5,6 +5,7 @@ resources:
   - argocd-dashboard.yaml
   - argocd-image-updater.yaml
   - cert-manager.yaml
+  - cloudflared.yaml
   - cnpg.yaml
   - oauth2-proxy.yaml
   - pocket-id.yaml

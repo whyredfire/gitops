@@ -6,6 +6,7 @@ metadata:
 spec:
   egress: []
   ingress:
+    # S3 API
     - from:
         - namespaceSelector:
             matchLabels:
@@ -16,6 +17,7 @@ spec:
       ports:
         - port: 3900
           protocol: TCP
+    # Website endpoint for redoost sites
     - from:
         - namespaceSelector:
             matchLabels:
@@ -23,6 +25,7 @@ spec:
       ports:
         - port: 3902
           protocol: TCP
+    # Admin API
     - from:
         - podSelector:
             matchLabels:

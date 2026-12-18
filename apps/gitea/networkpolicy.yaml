@@ -4,7 +4,6 @@ metadata:
   name: gitea
   namespace: gitea
 spec:
-  # In the cluster it only talks to Postgres; the internet is for mirrors and webhooks
   egress:
     - ports:
         - port: 53
@@ -28,7 +27,7 @@ spec:
           podSelector:
             matchLabels:
               cnpg.io/cluster: postgres
-    # auth.whyredfire.dev resolves to the Traefik LB
+    # Pocket ID and webhooks to hosted apps: they resolve to Traefik's externalIP
     - ports:
         - port: 8443
           protocol: TCP
@@ -39,6 +38,7 @@ spec:
           podSelector:
             matchLabels:
               app.kubernetes.io/name: traefik
+    # Mirrors and outside webhooks
     - to:
         - ipBlock:
             cidr: 0.0.0.0/0

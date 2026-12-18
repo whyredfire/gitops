@@ -5,6 +5,7 @@ metadata:
   namespace: auth
 spec:
   egress:
+    # The operator configures Pocket ID through its API
     - to:
         - podSelector:
             matchExpressions:
@@ -35,11 +36,15 @@ spec:
           podSelector:
             matchLabels:
               cnpg.io/cluster: postgres
+    # Operator
     - ports:
         - port: 6443
           protocol: TCP
     # Client logos and FIDO metadata
-    - to:
+    - ports:
+        - port: 443
+          protocol: TCP
+      to:
         - ipBlock:
             cidr: 0.0.0.0/0
             except:

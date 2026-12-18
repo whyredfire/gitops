@@ -5,6 +5,7 @@ metadata:
   namespace: jellyfin
 spec:
   egress:
+    # Only the VPN endpoint; DNS goes through the tunnel
     - to:
         - ipBlock:
             cidr: 0.0.0.0/0

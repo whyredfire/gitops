@@ -20,6 +20,7 @@ spec:
     - ports:
         - port: 6443
           protocol: TCP
+    # Replication between instances
     - to:
         - podSelector:
             matchLabels:
@@ -39,6 +40,7 @@ spec:
       ports:
         - port: 8000
           protocol: TCP
+    # Apps with a database
     - from:
         - namespaceSelector:
             matchLabels:

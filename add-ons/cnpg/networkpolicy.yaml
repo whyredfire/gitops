@@ -20,6 +20,7 @@ spec:
     - ports:
         - port: 6443
           protocol: TCP
+    # Instance manager status on every cluster
     - ports:
         - port: 8000
           protocol: TCP
@@ -30,6 +31,7 @@ spec:
               - key: cnpg.io/cluster
                 operator: Exists
   ingress:
+    # Admission webhook; the API server calls from the node, so no selector fits
     - ports:
         - port: 9443
           protocol: TCP

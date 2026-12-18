@@ -19,6 +19,7 @@ spec:
         values: |
           appOrigin: https://redoost.whyredfire.dev
           api:
+            adminEmails: whyredfire@gmail.com
             image:
               tag: latest
           frontend:

@@ -19,7 +19,7 @@ spec:
             - --config
             - /etc/cloudflared/config/config.yaml
             - run
-          image: cloudflare/cloudflared:2026.12.0
+          image: cloudflare/cloudflared:2026.12.2
           livenessProbe:
             httpGet:
               path: /ready

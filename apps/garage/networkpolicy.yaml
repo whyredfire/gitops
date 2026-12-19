@@ -25,12 +25,14 @@ spec:
       ports:
         - port: 3902
           protocol: TCP
-    # Admin API
+    # S3 API + Admin API for the UI
     - from:
         - podSelector:
             matchLabels:
               app.kubernetes.io/name: garage-ui
       ports:
+        - port: 3900
+          protocol: TCP
         - port: 3903
           protocol: TCP
   podSelector:

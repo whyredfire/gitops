@@ -1,36 +1,48 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: rustbin
-  namespace: rustbin
+  name: wastebin
+  namespace: wastebin
 spec:
   replicas: 1
   selector:
     matchLabels:
-      app.kubernetes.io/name: rustbin
+      app.kubernetes.io/name: wastebin
   strategy:
     type: Recreate
   template:
     metadata:
       labels:
-        app.kubernetes.io/name: rustbin
+        app.kubernetes.io/name: wastebin
     spec:
       containers:
         - env:
-            - name: DATABASE_URL
-              value: sqlite:///data/rustbin.db?mode=rwc
-          image: ghcr.io/whyredfire/rustbin:sha-4702af1
+            - name: WASTEBIN_DATABASE_PATH
+              value: /data/state.db
+            - name: WASTEBIN_BASE_URL
+              value: https://bin.whyredfire.dev
+            - name: WASTEBIN_SIGNING_KEY
+              valueFrom:
+                secretKeyRef:
+                  key: signing-key
+                  name: wastebin
+            - name: WASTEBIN_PASSWORD_SALT
+              valueFrom:
+                secretKeyRef:
+                  key: password-salt
+                  name: wastebin
+          image: ghcr.io/whyredfire/wastebin:sha-c02257a
           livenessProbe:
             httpGet:
-              path: /
+              path: /robots.txt
               port: http
-          name: rustbin
+          name: wastebin
           ports:
-            - containerPort: 3000
+            - containerPort: 8088
               name: http
           readinessProbe:
             httpGet:
-              path: /
+              path: /robots.txt
               port: http
           resources:
             limits:
@@ -48,13 +60,13 @@ spec:
             - mountPath: /data
               name: data
       securityContext:
-        fsGroup: 65532
-        runAsGroup: 65532
+        fsGroup: 10001
+        runAsGroup: 10001
         runAsNonRoot: true
-        runAsUser: 65532
+        runAsUser: 10001
         seccompProfile:
           type: RuntimeDefault
       volumes:
         - name: data
           persistentVolumeClaim:
-            claimName: rustbin-data
+            claimName: wastebin-data

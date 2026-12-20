@@ -18,4 +18,4 @@ resources:
   - redoost-namespace.yaml
   - redoost-project.yaml
   - redoost.yaml
-  - rustbin.yaml
+  - wastebin.yaml

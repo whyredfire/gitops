@@ -3,8 +3,8 @@ kind: HTTPRoute
 metadata:
   annotations:
     argocd.argoproj.io/sync-wave: "2"
-  name: rustbin
-  namespace: rustbin
+  name: wastebin
+  namespace: wastebin
 spec:
   hostnames:
     - bin.whyredfire.dev
@@ -15,8 +15,8 @@ spec:
       sectionName: websecure
   rules:
     - backendRefs:
-        - name: rustbin
-          port: 3000
+        - name: wastebin
+          port: 8088
       matches:
         - path:
             type: PathPrefix

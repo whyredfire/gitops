@@ -1,8 +1,8 @@
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
-  name: rustbin
-  namespace: rustbin
+  name: wastebin
+  namespace: wastebin
 spec:
   egress: []
   ingress:
@@ -11,11 +11,11 @@ spec:
             matchLabels:
               kubernetes.io/metadata.name: traefik
       ports:
-        - port: 3000
+        - port: 8088
           protocol: TCP
   podSelector:
     matchLabels:
-      app.kubernetes.io/name: rustbin
+      app.kubernetes.io/name: wastebin
   policyTypes:
     - Ingress
     - Egress

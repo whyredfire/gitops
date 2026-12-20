@@ -4,15 +4,15 @@ metadata:
   annotations:
     argocd.argoproj.io/client-side-apply-migration-manager: argocd-controller
     argocd.argoproj.io/sync-wave: "3"
-  name: rustbin
+  name: wastebin
   namespace: argocd
 spec:
   destination:
-    namespace: rustbin
+    namespace: wastebin
     server: https://kubernetes.default.svc
   project: default
   source:
-    path: apps/rustbin
+    path: apps/wastebin
     repoURL: https://github.com/whyredfire/gitops.git
     targetRevision: main
   syncPolicy:

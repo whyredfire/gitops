@@ -75,6 +75,28 @@ spec:
                   - kind: Secret
                     name: wildcard-pixelos-net
                     group: ""
+              websecure-redoost:
+                port: 8443
+                protocol: HTTPS
+                mode: Terminate
+                hostname: "redoost.site"
+                namespacePolicy:
+                  from: All
+                certificateRefs:
+                  - kind: Secret
+                    name: wildcard-redoost-site
+                    group: ""
+              websecure-redoost-sites:
+                port: 8443
+                protocol: HTTPS
+                mode: Terminate
+                hostname: "*.redoost.site"
+                namespacePolicy:
+                  from: All
+                certificateRefs:
+                  - kind: Secret
+                    name: wildcard-redoost-site
+                    group: ""
           resources:
             limits:
               cpu: 1000m

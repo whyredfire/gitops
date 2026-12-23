@@ -22,4 +22,12 @@ data:
         service: https://traefik.traefik.svc.cluster.local:443
         originRequest:
           matchSNItoHost: true
+      - hostname: "redoost.site"
+        service: https://traefik.traefik.svc.cluster.local:443
+        originRequest:
+          matchSNItoHost: true
+      - hostname: "*.redoost.site"
+        service: https://traefik.traefik.svc.cluster.local:443
+        originRequest:
+          matchSNItoHost: true
       - service: http_status:404

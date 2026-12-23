@@ -48,3 +48,19 @@ data:
       }
       forward . /etc/resolv.conf
     }
+  redoost-site.server: |
+    redoost.site:53 {
+      # Every redoost site, e.g. foo.redoost.site
+      template IN A {
+        match ^([^.]+\.)?redoost\.site\.$
+        answer "{{ .Name }} 60 IN A 192.168.2.5"
+        fallthrough
+      }
+      # Empty AAAA, or IPv6 clients would go through Cloudflare
+      template IN AAAA {
+        match ^([^.]+\.)?redoost\.site\.$
+        rcode NOERROR
+        fallthrough
+      }
+      forward . /etc/resolv.conf
+    }

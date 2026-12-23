@@ -57,6 +57,8 @@ spec:
             existingSecret: redoost-db
           auth:
             existingSecret: redoost-auth
+            github:
+              clientId: Ov23li4YJmT11EwhynmL
             oidc:
               issuer: https://accounts.google.com
               provider: google

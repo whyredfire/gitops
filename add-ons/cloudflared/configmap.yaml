@@ -14,10 +14,6 @@ data:
         service: https://traefik.traefik.svc.cluster.local:443
         originRequest:
           matchSNItoHost: true
-      - hostname: "*.whyredfire.dpdns.org"
-        service: https://traefik.traefik.svc.cluster.local:443
-        originRequest:
-          matchSNItoHost: true
       - hostname: "*.pixelos.net"
         service: https://traefik.traefik.svc.cluster.local:443
         originRequest:

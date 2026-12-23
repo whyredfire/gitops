@@ -1,0 +1,22 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  annotations:
+    argocd.argoproj.io/sync-wave: "2"
+  name: redoost-site-redirect
+  namespace: redoost
+spec:
+  hostnames:
+    - redoost.site
+  parentRefs:
+    - kind: Gateway
+      name: traefik-gateway
+      namespace: traefik
+      sectionName: websecure-redoost
+  rules:
+    - filters:
+        - requestRedirect:
+            hostname: redoost.whyredfire.dev
+            scheme: https
+            statusCode: 302
+          type: RequestRedirect

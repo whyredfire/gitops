@@ -37,4 +37,12 @@ patches:
       kind: ConfigMap
       name: argocd-cmd-params-cm
     path: argocd-cmd-params-cm-server-insecure-patch.yaml
+  - target:
+      kind: ConfigMap
+      name: argocd-cmd-params-cm
+    path: argocd-cmd-params-cm-log-level-patch.yaml
+  - target:
+      kind: ConfigMap
+      name: argocd-notifications-cm
+    path: argocd-notifications-cm-patch.yaml
   - path: argocd-resources-patch.yaml

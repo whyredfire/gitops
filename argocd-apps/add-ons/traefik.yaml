@@ -18,6 +18,8 @@ spec:
           # The network policy allows no internet egress
           global:
             checkNewVersion: false
+          log:
+            format: json
           # Query strings are dropped, as OAuth callbacks carry codes.
           accessLog:
             enabled: true
@@ -25,6 +27,13 @@ spec:
             fields:
               queryParameters:
                 defaultMode: drop
+              # Behind the tunnel, ClientHost is only the cloudflared pod
+              headers:
+                defaultMode: drop
+                names:
+                  Cf-Connecting-Ip: keep
+                  Cf-Ipcountry: keep
+                  User-Agent: keep
           ingressClass:
             enabled: false
           providers:

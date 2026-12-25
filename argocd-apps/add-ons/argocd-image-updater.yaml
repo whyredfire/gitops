@@ -17,6 +17,9 @@ spec:
       targetRevision: 1.5.3
       helm:
         values: |
+          config:
+            log.format: json
+            log.level: warn
           resources:
             limits:
               cpu: 200m

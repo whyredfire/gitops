@@ -17,6 +17,8 @@ spec:
         key: databaseUrl
         name: pocket-id
   fileBackend: database
+  logging:
+    json: true
   route:
     enabled: true
     annotations:

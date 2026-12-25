@@ -18,6 +18,8 @@ spec:
             - tunnel
             - --config
             - /etc/cloudflared/config/config.yaml
+            - --output
+            - json
             - run
           image: cloudflare/cloudflared:2026.12.2
           livenessProbe:

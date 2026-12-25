@@ -16,16 +16,14 @@ spec:
       containers:
         - image: ghcr.io/alam00000/bentopdf-simple:latest@sha256:f96da8c4a347880b891d66aa2ebfa6b63f76277dafcfcdfa40c8e6b92c59ef44
           livenessProbe:
-            httpGet:
-              path: /
+            tcpSocket:
               port: http
           name: bentopdf
           ports:
             - containerPort: 8080
               name: http
           readinessProbe:
-            httpGet:
-              path: /
+            tcpSocket:
               port: http
           resources:
             limits:

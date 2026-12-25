@@ -17,6 +17,7 @@ data:
         192.168.2.5 bin.whyredfire.dev
         192.168.2.5 garage.whyredfire.dev
         192.168.2.5 gitea.whyredfire.dev
+        192.168.2.5 grafana.whyredfire.dev
         192.168.2.5 jellyfin.whyredfire.dev
         192.168.2.5 pdf.whyredfire.dev
         192.168.2.5 pgweb.whyredfire.dev

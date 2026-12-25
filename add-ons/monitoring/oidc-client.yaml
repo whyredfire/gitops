@@ -1,0 +1,18 @@
+apiVersion: pocketid.internal/v1alpha1
+kind: PocketIDOIDCClient
+metadata:
+  annotations:
+    argocd.argoproj.io/sync-options: SkipDryRunOnMissingResource=true
+  name: grafana
+  namespace: monitoring
+spec:
+  clientID: grafana
+  pkceEnabled: true
+  callbackUrls:
+    - https://grafana.whyredfire.dev/login/generic_oauth
+  allowedUserGroups:
+    - name: admins
+      namespace: auth
+  launchUrl: https://grafana.whyredfire.dev
+  secret:
+    name: grafana-oidc

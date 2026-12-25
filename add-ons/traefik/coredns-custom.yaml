@@ -4,6 +4,9 @@ metadata:
   name: coredns-custom
   namespace: kube-system
 data:
+  # k3s imports *.override, and CoreDNS warns every 30 seconds when none exist
+  empty.override: |
+    # Nothing to override
   # Hosted names resolve to Traefik directly, skipping the tunnel
   whyredfire-dev.server: |
     whyredfire.dev:53 {

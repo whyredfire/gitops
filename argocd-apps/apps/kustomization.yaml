@@ -9,6 +9,8 @@ resources:
   - garage.yaml
   - garage-ui.yaml
   - gitea.yaml
+  - gitops-internal-repo-sealedsecret.yaml
+  - gitops-internal.yaml
   - jellyfin.yaml
   - pgweb.yaml
   - pixelos-applications.yaml

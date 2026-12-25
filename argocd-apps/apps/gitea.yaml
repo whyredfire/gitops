@@ -75,6 +75,7 @@ spec:
                 LOGIN_REMEMBER_DAYS: 7
               service:
                 DISABLE_REGISTRATION: true
+                REQUIRE_SIGNIN_VIEW: true
                 ENABLE_PASSWORD_SIGNIN_FORM: false
                 ENABLE_BASIC_AUTHENTICATION: false
                 ENABLE_PASSKEY_AUTHENTICATION: false

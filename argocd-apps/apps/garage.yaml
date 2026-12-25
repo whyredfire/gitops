@@ -46,6 +46,9 @@ spec:
               [admin]
               api_bind_addr = "0.0.0.0:3903"
               metrics_require_token = true
+          environment:
+            - name: RUST_LOG
+              value: netapp=info,garage=info,garage_web=warn
           image:
             repository: dxflrs/garage
           initImage:

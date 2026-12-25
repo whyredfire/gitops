@@ -64,6 +64,8 @@ spec:
                 HOST: postgres-rw.postgres.svc.cluster.local:5432
                 NAME: gitea
                 USER: gitea
+              log:
+                LEVEL: Warn
               server:
                 SSH_PORT: 2222
               session:

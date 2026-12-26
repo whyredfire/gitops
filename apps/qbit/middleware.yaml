@@ -8,4 +8,5 @@ metadata:
 spec:
   forwardAuth:
     address: http://oauth2-proxy.auth.svc.cluster.local:4180/
+    maxResponseBodySize: 1048576
     trustForwardHeader: true

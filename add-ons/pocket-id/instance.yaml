@@ -4,7 +4,7 @@ metadata:
   name: pocket-id
   namespace: auth
 spec:
-  image: ghcr.io/pocket-id/pocket-id:v3.1.0
+  image: ghcr.io/pocket-id/pocket-id:v3.4.0
   appUrl: https://auth.whyredfire.dev
   encryptionKey:
     valueFrom:

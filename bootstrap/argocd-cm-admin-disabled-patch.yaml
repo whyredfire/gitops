@@ -4,3 +4,4 @@ metadata:
   name: argocd-cm
 data:
   admin.enabled: "false"
+  accounts.argocd-client: apiKey

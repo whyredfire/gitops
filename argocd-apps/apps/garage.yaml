@@ -48,7 +48,7 @@ spec:
               metrics_require_token = true
           environment:
             - name: RUST_LOG
-              value: netapp=info,garage=info,garage_web=warn
+              value: netapp=info,garage=info,garage_web=warn,garage_api_common=warn
             - name: GARAGE_LOG_FORMAT
               value: json
           image:

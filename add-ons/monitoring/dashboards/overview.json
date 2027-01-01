@@ -624,7 +624,7 @@
           },
           "editorMode": "code",
           "queryType": "instant",
-          "expr": "kubernetes.pod_namespace:traefik RequestHost:* | format if (\"request_Cf-Connecting-Ip\":*) \"cloudflare\" as via | format if (!\"request_Cf-Connecting-Ip\":*) \"direct\" as via | filter via:in($via) | format if (RequestHost:~\"[.]redoost[.]site$\") \"*.redoost.site\" as RequestHost\n| stats by (RequestHost) count() requests, count() if (DownstreamStatus:~\"^5\") errors, quantile(0.95, Duration) if (!DownstreamStatus:101) p95, count_uniq(\"request_Cf-Connecting-Ip\") if (\"request_Cf-Connecting-Ip\":*) visitors, sum(DownstreamContentSize) if (via:=cloudflare) served_cf, sum(DownstreamContentSize) if (via:=direct) served_direct\n| sort by (requests) desc | limit 20"
+          "expr": "kubernetes.pod_namespace:traefik RequestHost:* | format if (\"request_Cf-Connecting-Ip\":*) \"cloudflare\" as via | format if (!\"request_Cf-Connecting-Ip\":*) \"direct\" as via | filter via:in($via) | format if (RequestHost:~\"[.]redoost[.]site$\") \"*.redoost.site\" as RequestHost\n| stats by (RequestHost) count() requests, count() if (DownstreamStatus:>=500) errors, quantile(0.95, Duration) if (!DownstreamStatus:in(0,101,206)) p95, count_uniq(\"request_Cf-Connecting-Ip\") if (\"request_Cf-Connecting-Ip\":*) visitors, sum(DownstreamContentSize) if (via:=cloudflare) served_cf, sum(DownstreamContentSize) if (via:=direct) served_direct\n| sort by (requests) desc | limit 20"
         }
       ],
       "transformations": [

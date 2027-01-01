@@ -31,6 +31,13 @@ spec:
             skip-provider-button: true
             whitelist-domain: .whyredfire.dev
           extraEnv:
+            # The default formats without their timestamp; backticks because the chart templates these
+            - name: OAUTH2_PROXY_STANDARD_LOGGING_FORMAT
+              value: '{{`[{{.File}}] {{.Message}}`}}'
+            - name: OAUTH2_PROXY_AUTH_LOGGING_FORMAT
+              value: '{{`{{.Client}} - {{.RequestID}} - {{.Username}} [{{.Status}}] {{.Message}}`}}'
+            - name: OAUTH2_PROXY_REQUEST_LOGGING_FORMAT
+              value: '{{`{{.Client}} - {{.RequestID}} - {{.Username}} {{.Host}} {{.RequestMethod}} {{.Upstream}} {{.RequestURI}} {{.Protocol}} {{.UserAgent}} {{.StatusCode}} {{.ResponseSize}} {{.RequestDuration}}`}}'
             - name: OAUTH2_PROXY_CLIENT_ID
               valueFrom:
                 secretKeyRef:

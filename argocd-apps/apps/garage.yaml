@@ -49,6 +49,8 @@ spec:
           environment:
             - name: RUST_LOG
               value: netapp=info,garage=info,garage_web=warn
+            - name: GARAGE_LOG_FORMAT
+              value: json
           image:
             repository: dxflrs/garage
           initImage:

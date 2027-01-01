@@ -17,6 +17,10 @@ spec:
         values: |
           image:
             tag: "12.2"
+          env:
+            # The default template without its timestamp
+            - name: JELLYFIN_Serilog__WriteTo__0__Args__outputTemplate
+              value: "[{Level:u3}] [{ThreadId}] {SourceContext}: {Message:lj}{NewLine}{Exception}"
           service:
             type: ClusterIP
             port: 8096

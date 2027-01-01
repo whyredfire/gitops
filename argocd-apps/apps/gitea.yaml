@@ -66,6 +66,9 @@ spec:
                 USER: gitea
               log:
                 LEVEL: Warn
+              log.console:
+                # The default without date and time
+                FLAGS: medfile,shortfuncname,levelinitial
               server:
                 SSH_PORT: 2222
               session:

@@ -26,6 +26,17 @@ spec:
             enabled: true
             format: json
             fields:
+              # Only what the dashboards use is stored
+              defaultMode: drop
+              names:
+                DownstreamContentSize: keep
+                DownstreamStatus: keep
+                Duration: keep
+                KubernetesServiceNamespace: keep
+                RequestCount: keep
+                RequestHost: keep
+                RequestMethod: keep
+                RequestPath: keep
               queryParameters:
                 defaultMode: drop
               # Behind the tunnel, ClientHost is only the cloudflared pod

@@ -20,8 +20,6 @@ spec:
           r2:
             bucket: obsidian
             existingSecret: redsync-r2
-          server:
-            debug: true
           httpRoute:
             enabled: true
             hostname: obsidian.whyredfire.dev

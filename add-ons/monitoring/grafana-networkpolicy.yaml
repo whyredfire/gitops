@@ -31,6 +31,13 @@ spec:
         - podSelector:
             matchLabels:
               app.kubernetes.io/name: vlsingle
+    - ports:
+        - port: 10428
+          protocol: TCP
+      to:
+        - podSelector:
+            matchLabels:
+              app.kubernetes.io/name: vtsingle
     # Pocket ID: auth.whyredfire.dev resolves to Traefik's externalIP
     - ports:
         - port: 8443

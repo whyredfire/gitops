@@ -118,6 +118,26 @@ spec:
                 requests:
                   cpu: 20m
                   memory: 128Mi
+          vtsingle:
+            enabled: true
+            spec:
+              logFormat: json
+              disableSelfServiceScrape: true
+              retentionPeriod: 90d
+              # local-path does not enforce the volume size
+              retentionMaxDiskSpaceUsageBytes: 4GiB
+              useStrictSecurity: true
+              storage:
+                resources:
+                  requests:
+                    storage: 5Gi
+              resources:
+                limits:
+                  cpu: 500m
+                  memory: 256Mi
+                requests:
+                  cpu: 10m
+                  memory: 64Mi
           vlagent:
             enabled: true
             spec:
@@ -196,6 +216,15 @@ spec:
                     type: victoriametrics-logs-datasource
                     uid: victorialogs
                     url: http://vlsingle-monitoring:9428
+                  - name: VictoriaTraces
+                    type: jaeger
+                    uid: victoriatraces
+                    url: http://vtsingle-monitoring:10428/select/jaeger
+                  # Jaeger can only look up traces; charts need LogsQL
+                  - name: VictoriaTraces spans
+                    type: victoriametrics-logs-datasource
+                    uid: victoriatraces-spans
+                    url: http://vtsingle-monitoring:10428
             dashboardProviders:
               dashboardproviders.yaml:
                 apiVersion: 1
@@ -230,7 +259,7 @@ spec:
               # Installed or started by default; they take memory and none is used
               plugins:
                 disable_plugins: >-
-                  grafana-advisor-app,grafana-exploretraces-app,grafana-lokiexplore-app,grafana-metricsdrilldown-app,grafana-pyroscope-app,cloudwatch,elasticsearch,grafana-postgresql-datasource,grafana-pyroscope-datasource,influxdb,jaeger,loki,mssql,mysql,opentsdb,stackdriver,tempo,zipkin
+                  grafana-advisor-app,grafana-exploretraces-app,grafana-lokiexplore-app,grafana-metricsdrilldown-app,grafana-pyroscope-app,cloudwatch,elasticsearch,grafana-postgresql-datasource,grafana-pyroscope-datasource,influxdb,loki,mssql,mysql,opentsdb,stackdriver,tempo,zipkin
               server:
                 root_url: https://grafana.whyredfire.dev
               auth:

@@ -63,8 +63,17 @@ spec:
               issuer: https://accounts.google.com
               provider: google
               clientId: 197461299437-5uvtgdgfoaqnm5e8un1h92286393gjlf.apps.googleusercontent.com
+          tracing:
+            endpoint: http://vtsingle-monitoring.monitoring.svc:10428/insert/opentelemetry/v1/traces
           networkPolicy:
             enabled: true
+            tracing:
+              - namespaceSelector:
+                  matchLabels:
+                    kubernetes.io/metadata.name: monitoring
+                podSelector:
+                  matchLabels:
+                    app.kubernetes.io/name: vtsingle
             gateway:
               - namespaceSelector:
                   matchLabels:

@@ -20,4 +20,6 @@ resources:
   - redoost-namespace.yaml
   - redoost-project.yaml
   - redoost.yaml
+  - redsync-namespace.yaml
+  - redsync.yaml
   - wastebin.yaml

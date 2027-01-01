@@ -210,7 +210,7 @@
           },
           "editorMode": "code",
           "queryType": "stats",
-          "expr": "kubernetes.pod_namespace:traefik RequestHost:* | format if (RequestHost:~\"[.]redoost[.]site$\") \"*.redoost.site\" as RequestHost | filter RequestHost:=\"$site\" !DownstreamStatus:in(0,101,206) | stats quantile(0.5, Duration) as v",
+          "expr": "kubernetes.pod_namespace:traefik RequestHost:* | format if (RequestHost:~\"[.]redoost[.]site$\") \"*.redoost.site\" as RequestHost | filter RequestHost:=\"$site\" !DownstreamStatus:in(0,101,206) !(RequestMethod:=GET RequestPath:=\"/api/realtime\") | stats quantile(0.5, Duration) as v",
           "legendFormat": ""
         }
       ],
@@ -273,7 +273,7 @@
           },
           "editorMode": "code",
           "queryType": "stats",
-          "expr": "kubernetes.pod_namespace:traefik RequestHost:* | format if (RequestHost:~\"[.]redoost[.]site$\") \"*.redoost.site\" as RequestHost | filter RequestHost:=\"$site\" !DownstreamStatus:in(0,101,206) | stats quantile(0.95, Duration) as v",
+          "expr": "kubernetes.pod_namespace:traefik RequestHost:* | format if (RequestHost:~\"[.]redoost[.]site$\") \"*.redoost.site\" as RequestHost | filter RequestHost:=\"$site\" !DownstreamStatus:in(0,101,206) !(RequestMethod:=GET RequestPath:=\"/api/realtime\") | stats quantile(0.95, Duration) as v",
           "legendFormat": ""
         }
       ],
@@ -336,7 +336,7 @@
           },
           "editorMode": "code",
           "queryType": "stats",
-          "expr": "kubernetes.pod_namespace:traefik RequestHost:* | format if (RequestHost:~\"[.]redoost[.]site$\") \"*.redoost.site\" as RequestHost | filter RequestHost:=\"$site\" !DownstreamStatus:in(0,101,206) | stats max(Duration) as v",
+          "expr": "kubernetes.pod_namespace:traefik RequestHost:* | format if (RequestHost:~\"[.]redoost[.]site$\") \"*.redoost.site\" as RequestHost | filter RequestHost:=\"$site\" !DownstreamStatus:in(0,101,206) !(RequestMethod:=GET RequestPath:=\"/api/realtime\") | stats max(Duration) as v",
           "legendFormat": ""
         }
       ],
@@ -547,7 +547,7 @@
           },
           "editorMode": "code",
           "queryType": "statsRange",
-          "expr": "kubernetes.pod_namespace:traefik RequestHost:* | format if (RequestHost:~\"[.]redoost[.]site$\") \"*.redoost.site\" as RequestHost | filter RequestHost:=\"$site\" !DownstreamStatus:in(0,101,206) Duration:<10000000 | stats count() as v",
+          "expr": "kubernetes.pod_namespace:traefik RequestHost:* | format if (RequestHost:~\"[.]redoost[.]site$\") \"*.redoost.site\" as RequestHost | filter RequestHost:=\"$site\" !DownstreamStatus:in(0,101,206) !(RequestMethod:=GET RequestPath:=\"/api/realtime\") Duration:<10000000 | stats count() as v",
           "legendFormat": "< 10 ms"
         },
         {
@@ -558,7 +558,7 @@
           },
           "editorMode": "code",
           "queryType": "statsRange",
-          "expr": "kubernetes.pod_namespace:traefik RequestHost:* | format if (RequestHost:~\"[.]redoost[.]site$\") \"*.redoost.site\" as RequestHost | filter RequestHost:=\"$site\" !DownstreamStatus:in(0,101,206) Duration:>=10000000 Duration:<50000000 | stats count() as v",
+          "expr": "kubernetes.pod_namespace:traefik RequestHost:* | format if (RequestHost:~\"[.]redoost[.]site$\") \"*.redoost.site\" as RequestHost | filter RequestHost:=\"$site\" !DownstreamStatus:in(0,101,206) !(RequestMethod:=GET RequestPath:=\"/api/realtime\") Duration:>=10000000 Duration:<50000000 | stats count() as v",
           "legendFormat": "10-50 ms"
         },
         {
@@ -569,7 +569,7 @@
           },
           "editorMode": "code",
           "queryType": "statsRange",
-          "expr": "kubernetes.pod_namespace:traefik RequestHost:* | format if (RequestHost:~\"[.]redoost[.]site$\") \"*.redoost.site\" as RequestHost | filter RequestHost:=\"$site\" !DownstreamStatus:in(0,101,206) Duration:>=50000000 Duration:<100000000 | stats count() as v",
+          "expr": "kubernetes.pod_namespace:traefik RequestHost:* | format if (RequestHost:~\"[.]redoost[.]site$\") \"*.redoost.site\" as RequestHost | filter RequestHost:=\"$site\" !DownstreamStatus:in(0,101,206) !(RequestMethod:=GET RequestPath:=\"/api/realtime\") Duration:>=50000000 Duration:<100000000 | stats count() as v",
           "legendFormat": "50-100 ms"
         },
         {
@@ -580,7 +580,7 @@
           },
           "editorMode": "code",
           "queryType": "statsRange",
-          "expr": "kubernetes.pod_namespace:traefik RequestHost:* | format if (RequestHost:~\"[.]redoost[.]site$\") \"*.redoost.site\" as RequestHost | filter RequestHost:=\"$site\" !DownstreamStatus:in(0,101,206) Duration:>=100000000 Duration:<250000000 | stats count() as v",
+          "expr": "kubernetes.pod_namespace:traefik RequestHost:* | format if (RequestHost:~\"[.]redoost[.]site$\") \"*.redoost.site\" as RequestHost | filter RequestHost:=\"$site\" !DownstreamStatus:in(0,101,206) !(RequestMethod:=GET RequestPath:=\"/api/realtime\") Duration:>=100000000 Duration:<250000000 | stats count() as v",
           "legendFormat": "100-250 ms"
         },
         {
@@ -591,7 +591,7 @@
           },
           "editorMode": "code",
           "queryType": "statsRange",
-          "expr": "kubernetes.pod_namespace:traefik RequestHost:* | format if (RequestHost:~\"[.]redoost[.]site$\") \"*.redoost.site\" as RequestHost | filter RequestHost:=\"$site\" !DownstreamStatus:in(0,101,206) Duration:>=250000000 Duration:<1000000000 | stats count() as v",
+          "expr": "kubernetes.pod_namespace:traefik RequestHost:* | format if (RequestHost:~\"[.]redoost[.]site$\") \"*.redoost.site\" as RequestHost | filter RequestHost:=\"$site\" !DownstreamStatus:in(0,101,206) !(RequestMethod:=GET RequestPath:=\"/api/realtime\") Duration:>=250000000 Duration:<1000000000 | stats count() as v",
           "legendFormat": "250 ms-1 s"
         },
         {
@@ -602,7 +602,7 @@
           },
           "editorMode": "code",
           "queryType": "statsRange",
-          "expr": "kubernetes.pod_namespace:traefik RequestHost:* | format if (RequestHost:~\"[.]redoost[.]site$\") \"*.redoost.site\" as RequestHost | filter RequestHost:=\"$site\" !DownstreamStatus:in(0,101,206) Duration:>=1000000000 Duration:<5000000000 | stats count() as v",
+          "expr": "kubernetes.pod_namespace:traefik RequestHost:* | format if (RequestHost:~\"[.]redoost[.]site$\") \"*.redoost.site\" as RequestHost | filter RequestHost:=\"$site\" !DownstreamStatus:in(0,101,206) !(RequestMethod:=GET RequestPath:=\"/api/realtime\") Duration:>=1000000000 Duration:<5000000000 | stats count() as v",
           "legendFormat": "1-5 s"
         },
         {
@@ -613,7 +613,7 @@
           },
           "editorMode": "code",
           "queryType": "statsRange",
-          "expr": "kubernetes.pod_namespace:traefik RequestHost:* | format if (RequestHost:~\"[.]redoost[.]site$\") \"*.redoost.site\" as RequestHost | filter RequestHost:=\"$site\" !DownstreamStatus:in(0,101,206) Duration:>=5000000000 | stats count() as v",
+          "expr": "kubernetes.pod_namespace:traefik RequestHost:* | format if (RequestHost:~\"[.]redoost[.]site$\") \"*.redoost.site\" as RequestHost | filter RequestHost:=\"$site\" !DownstreamStatus:in(0,101,206) !(RequestMethod:=GET RequestPath:=\"/api/realtime\") Duration:>=5000000000 | stats count() as v",
           "legendFormat": "> 5 s"
         }
       ],
@@ -685,7 +685,7 @@
           },
           "editorMode": "code",
           "queryType": "statsRange",
-          "expr": "kubernetes.pod_namespace:traefik RequestHost:* | format if (RequestHost:~\"[.]redoost[.]site$\") \"*.redoost.site\" as RequestHost | filter RequestHost:=\"$site\" !DownstreamStatus:in(0,101,206) | stats quantile(0.5, Duration) as v",
+          "expr": "kubernetes.pod_namespace:traefik RequestHost:* | format if (RequestHost:~\"[.]redoost[.]site$\") \"*.redoost.site\" as RequestHost | filter RequestHost:=\"$site\" !DownstreamStatus:in(0,101,206) !(RequestMethod:=GET RequestPath:=\"/api/realtime\") | stats quantile(0.5, Duration) as v",
           "legendFormat": "p50"
         },
         {
@@ -696,7 +696,7 @@
           },
           "editorMode": "code",
           "queryType": "statsRange",
-          "expr": "kubernetes.pod_namespace:traefik RequestHost:* | format if (RequestHost:~\"[.]redoost[.]site$\") \"*.redoost.site\" as RequestHost | filter RequestHost:=\"$site\" !DownstreamStatus:in(0,101,206) | stats quantile(0.95, Duration) as v",
+          "expr": "kubernetes.pod_namespace:traefik RequestHost:* | format if (RequestHost:~\"[.]redoost[.]site$\") \"*.redoost.site\" as RequestHost | filter RequestHost:=\"$site\" !DownstreamStatus:in(0,101,206) !(RequestMethod:=GET RequestPath:=\"/api/realtime\") | stats quantile(0.95, Duration) as v",
           "legendFormat": "p95"
         },
         {
@@ -707,7 +707,7 @@
           },
           "editorMode": "code",
           "queryType": "statsRange",
-          "expr": "kubernetes.pod_namespace:traefik RequestHost:* | format if (RequestHost:~\"[.]redoost[.]site$\") \"*.redoost.site\" as RequestHost | filter RequestHost:=\"$site\" !DownstreamStatus:in(0,101,206) | stats quantile(0.99, Duration) as v",
+          "expr": "kubernetes.pod_namespace:traefik RequestHost:* | format if (RequestHost:~\"[.]redoost[.]site$\") \"*.redoost.site\" as RequestHost | filter RequestHost:=\"$site\" !DownstreamStatus:in(0,101,206) !(RequestMethod:=GET RequestPath:=\"/api/realtime\") | stats quantile(0.99, Duration) as v",
           "legendFormat": "p99"
         }
       ],
@@ -810,7 +810,7 @@
           },
           "editorMode": "code",
           "queryType": "instant",
-          "expr": "kubernetes.pod_namespace:traefik RequestHost:* | format if (RequestHost:~\"[.]redoost[.]site$\") \"*.redoost.site\" as RequestHost | filter RequestHost:=\"$site\" | replace_regexp (\"\\\\b([0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}|[0-9a-f]{8,}|[0-9]+)\\\\b\", \":id\") at RequestPath | format \"<RequestMethod> <RequestPath>\" as endpoint | stats by (endpoint) count() requests, count() if (DownstreamStatus:>=500) errors, quantile(0.5, Duration) if (!DownstreamStatus:in(0,101,206)) p50, quantile(0.95, Duration) if (!DownstreamStatus:in(0,101,206)) p95, max(Duration) if (!DownstreamStatus:in(0,101,206)) slowest | sort by (requests) desc | limit 20"
+          "expr": "kubernetes.pod_namespace:traefik RequestHost:* | format if (RequestHost:~\"[.]redoost[.]site$\") \"*.redoost.site\" as RequestHost | filter RequestHost:=\"$site\" | replace_regexp (\"\\\\b([0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}|[0-9a-f]{8,}|[0-9]+)\\\\b\", \":id\") at RequestPath | format \"<RequestMethod> <RequestPath>\" as endpoint | stats by (endpoint) count() requests, count() if (DownstreamStatus:>=500) errors, quantile(0.5, Duration) if (!DownstreamStatus:in(0,101,206) !(RequestMethod:=GET RequestPath:=\"/api/realtime\")) p50, quantile(0.95, Duration) if (!DownstreamStatus:in(0,101,206) !(RequestMethod:=GET RequestPath:=\"/api/realtime\")) p95, max(Duration) if (!DownstreamStatus:in(0,101,206) !(RequestMethod:=GET RequestPath:=\"/api/realtime\")) slowest | sort by (requests) desc | limit 20"
         }
       ],
       "fieldConfig": {
@@ -1036,7 +1036,7 @@
           },
           "editorMode": "code",
           "queryType": "instant",
-          "expr": "kubernetes.pod_namespace:traefik RequestHost:* | format if (RequestHost:~\"[.]redoost[.]site$\") \"*.redoost.site\" as RequestHost | filter RequestHost:=\"$site\" (DownstreamStatus:>=500 or (Duration:>1000000000 !DownstreamStatus:in(0,101,206))) | format if (DownstreamStatus:>=500) \"failed\" as why | format if (DownstreamStatus:<500) \"slow\" as why | format \"<RequestMethod> <RequestPath>\" as request | format \"<_time>\" as at | stats by (at, why, request, DownstreamStatus, RequestCount) max(Duration) took | sort by (at) desc | limit 50"
+          "expr": "kubernetes.pod_namespace:traefik RequestHost:* | format if (RequestHost:~\"[.]redoost[.]site$\") \"*.redoost.site\" as RequestHost | filter RequestHost:=\"$site\" (DownstreamStatus:>=500 or (Duration:>1000000000 !DownstreamStatus:in(0,101,206) !(RequestMethod:=GET RequestPath:=\"/api/realtime\"))) | format if (DownstreamStatus:>=500) \"failed\" as why | format if (DownstreamStatus:<500) \"slow\" as why | format \"<RequestMethod> <RequestPath>\" as request | format \"<_time>\" as at | stats by (at, why, request, DownstreamStatus, RequestCount) max(Duration) took | sort by (at) desc | limit 50"
         }
       ],
       "fieldConfig": {

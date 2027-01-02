@@ -27,7 +27,7 @@ spec:
               value: "8080"
             - name: TORRENTING_PORT
               value: "6881"
-          image: lscr.io/linuxserver/qbittorrent:5.3.2_v2.1.3-ls496
+          image: lscr.io/linuxserver/qbittorrent:5.3.2_v2.1.3-ls498
           livenessProbe:
             httpGet:
               path: /
@@ -102,7 +102,7 @@ spec:
               value: 30s
             - name: TZ
               value: Etc/UTC
-          image: qmcgaw/gluetun:v3.41.3
+          image: qmcgaw/gluetun:v3.41.4
           livenessProbe:
             exec:
               command:
